@@ -36,9 +36,10 @@ Aplikasi ini menggabungkan:
 │   ├── .env.example
 │   └── package.json
 ├── frontend/
+│   ├── public/models/           # Model 3D Bunga Coreopsis (.glb)
 │   ├── src/
-│   │   ├── app/                 # UI Home (Sensor + Quotes), Chatbot (Bukti RAG/MCP), Guide
-│   │   ├── components/          # Ilustrasi tanaman SVG
+│   │   ├── app/                 # UI Home (3D + Sensor + Quotes), Chatbot (Bukti RAG/MCP), Guide
+│   │   ├── components/          # Komponen viewer 3D Three.js (FlowerModel3D)
 │   │   └── lib/api.ts           # Client API ke backend terpisah
 │   ├── .env.example
 │   └── package.json
@@ -52,6 +53,8 @@ Aplikasi ini menggabungkan:
 ---
 
 ## Cara Setup
+
+> **Prasyarat:** Node.js **v22 atau lebih baru** (diperlukan untuk modul bawaan `node:sqlite`).
 
 ### 1. Install semua dependensi
 ```bash
