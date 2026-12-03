@@ -1,0 +1,40 @@
+{
+  "name": "ksmaiot-electron-nextjs",
+  "version": "1.0.0",
+  "description": "Next.js + Electron.js desktop application with separated Frontend and Backend",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n BACKEND,FRONTEND,ELECTRON -c cyan,green,magenta \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:electron\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:electron": "wait-on http-get://localhost:4000/api/health http-get://localhost:3000 && cross-env NODE_ENV=development electron .",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start:electron": "npm run build && electron .",
+    "package": "npm run build && electron-builder"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.ksmaiot.app",
+    "productName": "KSMAIOT Desktop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/out/**/*",
+      "backend/dist/**/*",
+      "backend/package.json",
+      "backend/node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
